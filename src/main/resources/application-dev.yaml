@@ -1,14 +1,20 @@
 spring:
   datasource:
     username: postgres
-    password: password
-    url: jdbc:postgresql://localhost:5432/taskflow_db
+    password: 12345678
+    url: jdbc:postgresql://localhost:5433/taskflow_db
     driver-class-name: org.postgresql.Driver
   jpa:
     hibernate:
-      ddl-auto: create-drop
+      ddl-auto: update
     show-sql: true
     properties:
       hibernate:
         format_sql: true
-     #   dialect: org.hiberznate.dialect.PostgreSQLDialect
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+server:
+  port: 8081
+
+jwt:
+  secret: uHvJjgq/mcXaHoDN5elYL1CohX+KSqsbNhsqqGQf0S8=
+  expiration-ms: 86400000

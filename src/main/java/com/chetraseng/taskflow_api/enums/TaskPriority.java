@@ -6,9 +6,10 @@ public enum TaskPriority {
   MEDIUM("medium"),
   HIGH("high");
 
-  private String name;
+  private final String name;
 
   TaskPriority(String name) {
+    this.name = name;
   }
 
   public String getPriority() {

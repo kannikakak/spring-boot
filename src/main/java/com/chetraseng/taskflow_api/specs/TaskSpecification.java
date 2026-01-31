@@ -25,7 +25,11 @@ public class TaskSpecification {
   }
 
   public static Specification<TaskModel> containsName(String name) {
-    List<String> nameParts = Arrays.stream(name.split(" "))
+    if (name == null || name.isBlank()) {
+      return (root, query, cb) -> cb.conjunction();
+    }
+
+    List<String> nameParts = Arrays.stream(name.trim().split("\\s+"))
         .filter(part -> !part.isBlank())
         .toList();
 

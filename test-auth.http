@@ -1,0 +1,23 @@
+### Test Registration
+POST http://localhost:8081/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "testuser@example.com",
+  "password": "password123",
+  "firstName": "Test",
+  "lastName": "User"
+}
+
+### Test Login
+POST http://localhost:8081/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "testuser@example.com",
+  "password": "password123"
+}
+
+### Test Protected Endpoint (use token from login/register)
+GET http://localhost:8081/api/test
+Authorization: Bearer YOUR_TOKEN_HERE

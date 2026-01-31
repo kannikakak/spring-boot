@@ -75,10 +75,11 @@ Update credentials as needed for your environment.
 
 ```bash
 # Build the project
-mvn clean install
+.\mvnw clean install
 
 # Run the application
 mvn spring-boot:run
+.\mvnw spring-boot:run
 ```
 
 The API will be available at `http://localhost:8080`
@@ -171,3 +172,12 @@ mvn test
 ## License
 
 This project is for educational purposes.
+
+
+Your security configuration has been updated:
+
+/api/auth/** and /api/public/** are open to everyone.
+/api/admin/** requires the ADMIN role.
+/api/reports/** requires either ADMIN or MANAGER role.
+All other endpoints require authentication.
+A BCrypt password encoder bean is now available for secure password hashing.
